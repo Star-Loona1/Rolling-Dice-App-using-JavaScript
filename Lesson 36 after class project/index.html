@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color: burlywood;
+        }
+        #clicking{
+            font-size: 50px;
+        }
+        #button_change{
+            font-size: 50px;
+            background-color: mediumaquamarine;
+        }
+        #display_number{
+            font-size: 50px;
+        }
+    </style>
+</head>
+<body>
+    <center>
+    <div id="clicking">Click...</div>
+    <button id="button_change">Click the button</button>
+    <div id="display_number"></div>
+</center>
+
+<script>
+    var numberDisplay = document.getElementById("display_number");
+    var changeButton = document.getElementById("button_change");
+    var isChanging = false;
+    var IntervalId;
+
+    function random_Number(){
+        var randomNumber = Math.floor(Math.random() * 6) + 1;
+        numberDisplay.textContent = randomNumber;
+    }
+
+    changeButton.addEventListener('click', function(){
+    if (isChanging){
+        clearInterval(IntervalId);
+        isChanging = false;
+    }
+    else{
+        IntervalId = setInterval(random_Number, 100);
+        isChanging = true;
+    }
+});
+</script>
+</body>
+</html>
